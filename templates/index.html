@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Loan Approval Predictor</title>
+
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+
+<style>
+
+body{
+
+    background:#f4f7fb;
+    font-family:Arial, sans-serif;
+
+}
+
+
+.navbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#667eea;
+    color:white;
+    padding:15px 25px;
+    border-radius:10px;
+
+}
+
+
+.logout{
+
+    background:red;
+    color:white;
+    padding:10px 18px;
+    border-radius:8px;
+    text-decoration:none;
+
+}
+
+
+.card{
+
+    background:white;
+    margin:30px auto;
+    padding:30px;
+    max-width:900px;
+    border-radius:15px;
+    box-shadow:0px 5px 20px #ccc;
+
+}
+
+
+.form-grid{
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+
+}
+
+
+.input-group{
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+
+input,select{
+
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+
+}
+
+
+button{
+
+    margin-top:25px;
+    width:100%;
+    padding:15px;
+    background:#667eea;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+
+}
+
+
+button:hover{
+
+    background:#764ba2;
+
+}
+
+
+.result{
+
+    margin-top:25px;
+    padding:15px;
+    text-align:center;
+    border-radius:10px;
+
+}
+
+
+.approved{
+
+    background:#d4edda;
+    color:green;
+
+}
+
+
+.rejected{
+
+    background:#f8d7da;
+    color:red;
+
+}
+
+
+
+@media(max-width:700px){
+
+.form-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="navbar">
+
+
+<h2>🏦 Loan Predictor</h2>
+
+
+<div>
+
+Welcome {{username}} 
+
+<a href="/history" class="logout">
+View History
+</a>
+
+<a href="/analytics" class="logout">
+Analytics
+</a>
+
+<a href="/logout" class="logout">
+Logout
+</a>
+
+</div>
+
+
+</div>
+
+
+
+<div class="card">
+
+
+<h1>
+Loan Approval Predictor
+</h1>
+
+
+<p>
+Enter Applicant Details to Predict Loan Approval
+</p>
+
+
+
+<form action="/predict" method="POST">
+
+
+<div class="form-grid">
+
+
+<div class="input-group">
+
+<label>Gender</label>
+
+<select name="Gender">
+
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+
+</select>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Married</label>
+
+<select name="Married">
+
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+
+</select>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Dependents</label>
+
+<select name="Dependents">
+
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3+">3+</option>
+
+</select>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Education</label>
+
+<select name="Education">
+
+<option value="Graduate">Graduate</option>
+<option value="Not Graduate">Not Graduate</option>
+
+</select>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Self Employed</label>
+
+<select name="Self_Employed">
+
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+
+</select>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Applicant Income</label>
+
+<input type="number"
+name="ApplicantIncome"
+placeholder="Enter Income"
+required>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Coapplicant Income</label>
+
+<input type="number"
+name="CoapplicantIncome"
+placeholder="Enter Income"
+required>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Loan Amount</label>
+
+<input type="number"
+name="LoanAmount"
+placeholder="Enter Loan Amount"
+required>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Loan Amount Term</label>
+
+<input type="number"
+name="Loan_Amount_Term"
+placeholder="360"
+required>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Credit History</label>
+
+<select name="Credit_History">
+
+<option value="1">Good</option>
+<option value="0">Bad</option>
+
+</select>
+
+</div>
+
+
+
+<div class="input-group">
+
+<label>Property Area</label>
+
+<select name="Property_Area">
+
+<option value="Urban">Urban</option>
+<option value="Semiurban">Semiurban</option>
+<option value="Rural">Rural</option>
+
+</select>
+
+</div>
+
+
+</div>
+
+
+
+<button type="submit">
+🔍 Predict Loan Status
+</button>
+
+
+</form>
+
+
+
+{% if prediction %}
+
+<div class="result {% if 'Approved' in prediction %}approved{% else %}rejected{% endif %}">
+
+<h2>
+{{prediction}}
+</h2>
+
+</div>
+
+{% endif %}
+
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Login</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#667eea;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+.login-box{
+
+    background:white;
+    padding:30px;
+    width:350px;
+    border-radius:15px;
+    text-align:center;
+
+}
+
+
+input{
+
+    width:90%;
+    padding:12px;
+    margin:10px;
+
+}
+
+
+button{
+
+    width:95%;
+    padding:12px;
+    background:#667eea;
+    color:white;
+    border:none;
+    cursor:pointer;
+
+}
+
+
+.error{
+
+color:red;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-box">
+
+
+<h2>Loan Predictor Login</h2>
+
+
+<form action="/login" method="POST">
+
+
+<input type="text" 
+name="username"
+placeholder="Enter Username">
+
+
+<div style="position:relative;">
+
+<input type="password"
+id="password"
+name="password"
+placeholder="Enter Password"
+style="width:85%;">
+
+
+<span onclick="showPassword()"
+style="
+position:absolute;
+right:15px;
+top:20px;
+cursor:pointer;">
+👁️
+</span>
+
+</div>
+
+
+<button type="submit">
+Login
+</button>
+
+
+</form>
+
+
+
+{% if error %}
+
+<p class="error">
+{{error}}
+</p>
+
+{% endif %}
+
+
+
+</div>
+
+<script>
+
+function showPassword(){
+
+    let password = document.getElementById("password");
+
+
+    if(password.type === "password"){
+
+        password.type = "text";
+
+    }
+
+    else{
+
+        password.type = "password";
+
+    }
+
+}
+
+</script>
+
+
+
+</body>
+
+</html>

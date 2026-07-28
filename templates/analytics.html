@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Analytics Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<style>
+
+body{
+
+font-family:Arial;
+background:#f4f7fb;
+
+}
+
+
+.container{
+
+width:80%;
+margin:40px auto;
+
+}
+
+
+.card{
+
+background:white;
+padding:25px;
+margin:20px;
+border-radius:15px;
+text-align:center;
+box-shadow:0px 5px 15px #ccc;
+
+}
+
+.chart-box{
+
+    background:white;
+    padding:25px;
+    margin:20px auto;
+    border-radius:15px;
+    box-shadow:0px 5px 15px #ccc;
+    text-align:center;
+
+}
+
+canvas{
+
+    max-width:400px;
+    margin:auto;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>📊 Loan Analytics</h1>
+
+<h3>Welcome {{username}}</h3>
+
+
+
+<div class="card">
+
+<h2>Total Predictions</h2>
+
+<h1>{{total}}</h1>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>✅ Approved Loans</h2>
+
+<h1>{{approved}}</h1>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>❌ Rejected Loans</h2>
+
+<h1>{{rejected}}</h1>
+
+</div>
+
+
+<div class="chart-box">
+
+<h2>📊 Prediction Analysis</h2>
+
+<canvas id="loanChart"></canvas>
+
+</div>
+
+
+
+<a href="/">
+Back to Predictor
+</a>
+
+
+</div>
+
+
+
+<script>
+
+const ctx = document.getElementById('loanChart');
+
+new Chart(ctx, {
+
+    type: 'pie',
+
+    data: {
+
+        labels: [
+            'Approved',
+            'Rejected'
+        ],
+
+        datasets: [{
+
+            data: [
+                approved,
+                rejected
+            ]
+
+        }]
+
+    }
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>
