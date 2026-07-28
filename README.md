@@ -280,4 +280,14 @@ Machine Learning & Python Enthusiast
 
 ---
 
+---
+
+# 👨‍💻 Internship Details
+
+**Intern Name:** Bhoomika Jain
+
+**Intern ID:** CT-5083
+
+---
+
 # ⭐ If you found this project useful, don't forget to give it a Star!
